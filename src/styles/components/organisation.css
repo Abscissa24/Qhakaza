@@ -155,15 +155,6 @@
   box-shadow: 0 0 40px rgba(201, 148, 58, 0.25);
   display: block;
 }
-.org-avatar--initials {
-  background: var(--green);
-  border: 1.5px solid var(--gold30);
-  color: var(--gold-l);
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.5rem;
-  letter-spacing: 0.06em;
-}
-
 .org-name {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.4rem;

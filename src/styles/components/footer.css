@@ -260,37 +260,101 @@
 
         /* ── Maintainer Banner ──
            Abscissa Technologies (Pty) Ltd maintains this website.
+           The whole banner links to https://abscissa.co.za.
            Logo variant follows the site theme (same pattern as the
            theme-toggle icons in nav.css): dark artwork by default,
            light artwork under [data-theme="light"]. */
         .footer-maintainer {
             grid-column: 1 / -1;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 0.55rem;
-            margin-top: 0.5rem;
-            padding-top: 1.4rem;
-            border-top: 1px solid var(--cream06);
-            text-align: center;
+            flex-wrap: wrap;
+            gap: 1.2rem 1.8rem;
+            margin-top: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--white06);
+            border: 1px solid var(--cream12);
+            border-radius: 16px;
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.4s var(--bounce-ease);
+        }
+        .footer-maintainer:hover {
+            border-color: var(--gold30);
+            background: var(--gold-pale);
+            box-shadow: var(--shadow-card);
+            transform: translateY(-3px);
+        }
+        .footer-maintainer:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
         }
         .footer-maintainer-logo {
             line-height: 0;
+            flex-shrink: 0;
             transition: transform 0.4s var(--rubber-ease);
         }
-        .footer-maintainer-logo:hover { transform: scale(1.04); }
+        .footer-maintainer:hover .footer-maintainer-logo { transform: scale(1.05); }
         .abscissa-logo {
             display: block;
-            height: 30px;
+            height: clamp(40px, 5vw, 56px);
             width: auto;
-            max-width: min(160px, 60vw);
+            max-width: min(250px, 72vw);
             object-fit: contain;
         }
         .abscissa-logo--for-light { display: none; }
         [data-theme="light"] .abscissa-logo--for-dark { display: none; }
         [data-theme="light"] .abscissa-logo--for-light { display: block; }
         .footer-maintainer-text {
-            font-size: 0.7rem;
-            color: var(--cream30);
-            letter-spacing: 0.08em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            text-align: left;
+        }
+        .footer-maintainer-eyebrow {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .footer-maintainer-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            color: var(--cream);
+        }
+        .footer-maintainer-cta {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.1rem;
+            border: 1px solid var(--cream12);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--cream50);
+            white-space: nowrap;
+            transition: all 0.3s var(--bounce-ease);
+        }
+        .footer-maintainer:hover .footer-maintainer-cta {
+            border-color: var(--gold);
+            background: var(--gold08);
+            color: var(--gold-l);
+        }
+        @media (max-width: 768px) {
+            .footer-maintainer {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.4rem 1.4rem;
+                gap: 1rem;
+            }
+            .footer-maintainer-text {
+                align-items: center;
+                text-align: center;
+            }
+            .footer-maintainer-cta { margin-left: 0; }
         }
