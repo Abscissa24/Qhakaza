@@ -1,64 +1,28 @@
-# QHAKAZA — Sports Foundation Website
+# QHAKAZA Sports Foundation
 
-A website for Qhakaza Sports Foundation.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e0323f62-ea80-4c22-96cb-e06126aa0e51" alt="QHAKAZA Sports Foundation Website" width="100%">
+</p>
 
-QHAKAZA is a Non-Profit Organisation (NPO), founded by Gromingo Mzunga.
-The project's digital director is Armiel Pillay.
+**QHAKAZA Sports Foundation** is a Non-Profit Organisation (NPO) founded by **Gromingo Mzunga**, dedicated to empowering young people through sport, education and opportunity.
 
-QHAKAZA has spread its roots throughout the Kwa-Zulu Natal region and has helped countless students attain greatness, despite their poverty stricken situations.
+With roots firmly established throughout KwaZulu-Natal, QHAKAZA has helped countless students overcome financial and socio-economic challenges, providing opportunities to realise their potential and achieve greatness.
 
-The QHAKAZA website is under active development by the above mentioned digital director.
+## Project Information
 
-## Project structure (Vite + vanilla ES modules)
+| Role | Details |
+|---|---|
+| Organisation | QHAKAZA Sports Foundation |
+| Founder | Gromingo Mzunga |
+| Digital Director | Armiel Pillay |
+| Development Status | Active Development |
 
-Refactored from a monolithic `index.html` into separated, well-structured modules —
-so the repository reflects its real HTML / CSS / JavaScript split instead of “100% HTML”.
+## About the Project
 
-```text
-index.html                  # slim shell: meta + sections + <script type="module" src="/src/js/main.js">
-vite.config.js              # base './' for GitHub Project Pages, publicDir 'public'
-public/
-  CNAME
-  Assets/Media/...          # images, videos, logo, sponsors (copied to dist/Assets/...)
-src/
-  styles/
-    main.css                # entry — @imports everything in cascade order
-    variables.css           # design tokens (:root + [data-theme="light"] base)
-    reset.css               # reset, scrollbar, body bg, particles canvas
-    base.css                # sections, typography, buttons, .reveal
-    themes-light.css        # light-theme overrides (extracted)
-    responsive.css          # authoritative responsive (verbatim from original)
-    components/
-      nav.css / hero.css / stats.css / mission.css / founder.css
-      athletes.css / sponsors.css / donate.css
-      overlays.css          # boot + showcase overlays
-      footer.css / modals.css
-  js/
-    main.js                 # entry — init order + window bridge for onclick=""
-    config.js               # PayFast + STATE_URL constants
-    theme.js                # dark/light toggle
-    boot.js                 # intro video overlay (+ window.__showBoot)
-    particles.js            # canvas particles (+ window.__setParticle*)
-    site-state.js           # remote kill-switches from Gist
-    navigation.js           # navbar, reveal, carousels, athletes video
-    donation.js             # multi-step checkout + PayFast
-    modals.js               # generic/dev/showcase modals + Konami + copy
-```
+This repository contains the source code for the official QHAKAZA Sports Foundation website.
 
-## Development
+The website is being designed and developed by **Armiel Pillay**, the foundation's Digital Director, to establish a strong digital presence, showcase the organisation's initiatives and highlight its impact on communities across KwaZulu-Natal.
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # outputs to dist/
-npm run preview  # preview the production build
-```
+---
 
-## Deploy (GitHub Pages)
-
-```bash
-npm run deploy   # builds + pushes dist/ to gh-pages
-```
-
-Or use the repo's Pages workflow serving from `dist/` / `gh-pages` branch.
-`public/CNAME` (`qhakaza.co.za`) is copied to `dist/CNAME` automatically.
+*Empowering potential. Inspiring greatness. Building futures.*
