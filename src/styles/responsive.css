@@ -331,24 +331,6 @@
                 flex: 1;
                 min-width: 80px;
             }
-            .dev-profile-modal .modal-head .dev-avatar {
-                width: 72px;
-                height: 72px;
-            }
-            .dev-profile-modal .modal-head .modal-title {
-                font-size: 1.4rem;
-            }
-            .dev-profile-modal .modal-body {
-                padding: 1.2rem 1.2rem 0.8rem;
-            }
-            .dev-profile-modal .modal-body .dev-links a {
-                font-size: 0.7rem;
-                padding: 0.3rem 0.8rem;
-            }
-            .dev-profile-modal .modal-body .dev-tags span {
-                font-size: 0.5rem;
-                padding: 0.1rem 0.6rem;
-            }
         }
 
         @media (max-width: 480px) {
@@ -515,27 +497,5 @@
                 font-size: 0.55rem;
                 padding: 0.3rem 0.8rem;
                 min-width: 60px;
-            }
-            .dev-profile-modal .modal-box {
-                max-width: 100%;
-                margin: 0.5rem;
-            }
-            .dev-profile-modal .modal-head .dev-avatar {
-                width: 60px;
-                height: 60px;
-            }
-            .dev-profile-modal .modal-head .modal-title {
-                font-size: 1.2rem;
-            }
-            .dev-profile-modal .modal-body .dev-bio {
-                font-size: 0.8rem;
-            }
-            .dev-profile-modal .modal-body .dev-links {
-                flex-direction: column;
-                align-items: center;
-            }
-            .dev-profile-modal .modal-body .dev-links a {
-                width: 100%;
-                justify-content: center;
             }
         }

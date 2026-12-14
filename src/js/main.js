@@ -24,8 +24,6 @@ import {
   showModal,
   openModal,
   closeModal,
-  showDeveloperModal,
-  closeDevModal,
   openDevOptionsModal,
   closeDevOptionsModal,
   applyDevOptions,
@@ -61,8 +59,6 @@ window.openModal = openModal;
 window.closeModal = closeModal;
 window.closeModalAndReset = closeModalAndReset;
 window.closeModalAndScrollToDonate = closeModalAndScrollToDonate;
-window.showDeveloperModal = showDeveloperModal;
-window.closeDevModal = closeDevModal;
 window.openDevOptionsModal = openDevOptionsModal;
 window.closeDevOptionsModal = closeDevOptionsModal;
 window.applyDevOptions = applyDevOptions;
@@ -73,5 +69,5 @@ window.copyText = copyText;
 window.resetCheckout = resetCheckout;
 
 console.log('📋 State:', getState());
-console.log('👨‍💻 Developer profile: click "Armiel Pillay" in footer');
+console.log('🌐 Maintained by Abscissa Technologies (Pty) Ltd');
 console.log('⚙️ Developer options: press ↑↑↓↓←→←→ba (Konami)');

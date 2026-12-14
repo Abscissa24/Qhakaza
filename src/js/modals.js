@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MODALS — generic modal, developer profile, developer options (Konami),
+   MODALS — generic modal, developer options (Konami),
    showcase mode, copy-to-clipboard helpers
    ════════════════════════════════════════════════════════════════════ */
 
@@ -34,21 +34,6 @@ export function showModal({ icon, title, body }) {
   btn.onclick = closeModal;
   foot.appendChild(btn);
   openModal();
-}
-
-/* ─── Developer profile modal ─── */
-export function showDeveloperModal() {
-  const modal = document.getElementById('devModal');
-  if (!modal) return;
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-export function closeDevModal() {
-  const modal = document.getElementById('devModal');
-  if (!modal) return;
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
 }
 
 /* ─── Developer options modal (Konami) ─── */
@@ -316,7 +301,7 @@ function runShowcaseScroll() {
   if (progress) progress.classList.add('active');
   if (hint) hint.classList.add('active');
 
-  const sectionEls = Array.from(document.querySelectorAll('#hero, #mission, #founder, #athletes, #sponsors, #donate'));
+  const sectionEls = Array.from(document.querySelectorAll('#hero, #mission, #founder, #organisation, #athletes, #sponsors, #donate'));
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   const sectionTops = sectionEls
     .map(el => el.getBoundingClientRect().top + window.scrollY)

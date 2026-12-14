@@ -1,0 +1,198 @@
+/* ════════════════════════════════════════════════════════════════════
+   ORGANISATION / ORGANOGRAM COMPONENT
+   Semantic nested-list tree (<ul class="org-tree"> → <ul class="org-children">).
+   Connectors are drawn generically (::before/::after on every level), so
+   new members or levels added in index.html render correctly with no CSS
+   changes — see the how-to comment above <section id="organisation">.
+   ════════════════════════════════════════════════════════════════════ */
+
+#organisation {
+  padding: 5rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+#organisation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201, 148, 58, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.organisation-header { max-width: 700px; margin: 0 auto 3.5rem; }
+.organisation-header .eyebrow {
+  background: rgba(201, 148, 58, 0.1);
+  padding: 0.4rem 1.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--gold20);
+  display: inline-block;
+}
+.organisation-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height: 1.1;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+  margin: 0.5rem 0 0.8rem;
+}
+.organisation-header p {
+  font-size: 1rem;
+  color: var(--cream60);
+  line-height: 1.8;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ── Tree layout ──
+   Scrolls horizontally rather than crushing nodes if a future, wider
+   chart is added (single-branch charts never trigger this). */
+.org-chart {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: 0.5rem 0.5rem 1rem;
+}
+.org-tree,
+.org-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.org-branch { position: relative; flex: 0 0 auto; padding: 0 1rem; }
+
+/* Level below a parent: row of branches + vertical spine from the parent */
+.org-children {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  padding-top: 2.75rem;
+  position: relative;
+}
+.org-children::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 2.75rem;
+  transform: translateX(-50%);
+  background: var(--gold30);
+}
+
+/* Horizontal bus line: each branch draws the half-segment to its centre.
+   Padding (not gap) between branches keeps the segments continuous. */
+.org-children > .org-branch::before,
+.org-children > .org-branch::after {
+  content: '';
+  position: absolute;
+  top: 1.375rem;
+  width: 50%;
+  height: 2px;
+  background: var(--gold30);
+}
+.org-children > .org-branch::before { right: 50%; }
+.org-children > .org-branch::after { left: 50%; }
+.org-children > .org-branch:first-child::before,
+.org-children > .org-branch:last-child::after { display: none; }
+.org-children > .org-branch:only-child::before,
+.org-children > .org-branch:only-child::after { display: none; }
+
+/* Vertical drop from the bus line into each child card */
+.org-children > .org-branch > .org-node::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 1.375rem;
+  transform: translateX(-50%);
+  background: var(--gold30);
+}
+
+/* ── Person card (mirrors .sponsor-card) ── */
+.org-node {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.6rem 1.8rem 1.4rem;
+  background: var(--white06);
+  border: 1px solid var(--cream12);
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.5s var(--bounce-ease);
+}
+.org-node:hover {
+  border-color: var(--gold20);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transform: translateY(-6px);
+}
+.org-node--root {
+  width: 280px;
+  padding: 2rem 2rem 1.6rem;
+  background: var(--gold-pale);
+  border: 1.5px solid var(--gold30);
+}
+.org-node--root:hover { border-color: var(--gold); }
+
+.org-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  flex-shrink: 0;
+}
+.org-node--root .org-avatar { width: 80px; height: 80px; margin-bottom: 1.2rem; }
+.org-avatar--photo {
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 40px rgba(201, 148, 58, 0.25);
+  display: block;
+}
+.org-avatar--initials {
+  background: var(--green);
+  border: 1.5px solid var(--gold30);
+  color: var(--gold-l);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+
+.org-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+.org-node--root .org-name {
+  font-size: 1.6rem;
+  color: var(--gold-l);
+}
+.org-role {
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── Organisation Responsive ── */
+@media (max-width: 768px) {
+  #organisation { padding: 4rem 2rem; }
+  .organisation-header { margin-bottom: 2.5rem; }
+}
+@media (max-width: 480px) {
+  #organisation { padding: 3rem 1.5rem; }
+  .organisation-header h2 { font-size: clamp(2rem, 6vw, 2.8rem); }
+  .org-branch { padding: 0 0.5rem; }
+  .org-node { width: min(240px, 76vw); padding: 1.3rem 1.4rem 1.2rem; }
+  .org-node--root { width: min(260px, 80vw); }
+}

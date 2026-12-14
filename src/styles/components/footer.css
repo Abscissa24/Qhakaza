@@ -210,7 +210,7 @@
         .footer-bottom {
             border-top: 1px solid var(--white06);
             padding-top: 1.5rem; /* reduced from 2rem */
-            margin-top: 2rem; /* reduced from 3rem */
+            margin-top: 1.4rem; /* sits below the maintainer banner */
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -256,4 +256,41 @@
         }
         .footer-legal a:hover {
             color: var(--cream50);
+        }
+
+        /* ── Maintainer Banner ──
+           Abscissa Technologies (Pty) Ltd maintains this website.
+           Logo variant follows the site theme (same pattern as the
+           theme-toggle icons in nav.css): dark artwork by default,
+           light artwork under [data-theme="light"]. */
+        .footer-maintainer {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            margin-top: 0.5rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--cream06);
+            text-align: center;
+        }
+        .footer-maintainer-logo {
+            line-height: 0;
+            transition: transform 0.4s var(--rubber-ease);
+        }
+        .footer-maintainer-logo:hover { transform: scale(1.04); }
+        .abscissa-logo {
+            display: block;
+            height: 30px;
+            width: auto;
+            max-width: min(160px, 60vw);
+            object-fit: contain;
+        }
+        .abscissa-logo--for-light { display: none; }
+        [data-theme="light"] .abscissa-logo--for-dark { display: none; }
+        [data-theme="light"] .abscissa-logo--for-light { display: block; }
+        .footer-maintainer-text {
+            font-size: 0.7rem;
+            color: var(--cream30);
+            letter-spacing: 0.08em;
         }

@@ -66,6 +66,16 @@
             border-color: rgba(26, 26, 26, 0.06);
         }
 
+[data-theme="light"] .org-node {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(26, 26, 26, 0.08);
+        }
+
+/* Root name uses pale gold on dark; needs a dark tone on cream */
+[data-theme="light"] .org-node--root .org-name {
+            color: var(--cream);
+        }
+
 [data-theme="light"] .hero-tag {
             background: rgba(201, 148, 58, 0.1);
             border-color: var(--gold20);

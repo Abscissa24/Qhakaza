@@ -15,13 +15,14 @@ With roots firmly established throughout KwaZulu-Natal, QHAKAZA has helped count
 | Organisation | QHAKAZA Sports Foundation |
 | Founder | Gromingo Mzunga |
 | Digital Director | Armiel Pillay |
+| Website Maintainer | Abscissa Technologies (Pty) Ltd |
 | Development Status | Active Development |
 
 ## About the Project
 
 This repository contains the source code for the official QHAKAZA Sports Foundation website.
 
-The website is being designed and developed by **Armiel Pillay**, the foundation's Digital Director, to establish a strong digital presence, showcase the organisation's initiatives and highlight its impact on communities across KwaZulu-Natal.
+The website is maintained by **Abscissa Technologies (Pty) Ltd**, establishing a strong digital presence for the foundation, showcasing the organisation's initiatives and highlighting its impact on communities across KwaZulu-Natal.
 
 ---
 
